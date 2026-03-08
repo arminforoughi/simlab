@@ -5,6 +5,7 @@ colorFrom: blue
 colorTo: green
 sdk: docker
 sdk_version: "4.0.0"
+app_port: 7860
 pinned: false
 ---
 

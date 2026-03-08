@@ -37,3 +37,27 @@ If the OpenEnv org or someone else has already deployed SimLab, the link might b
 - **OpenEnv org:** [https://huggingface.co/openenv](https://huggingface.co/openenv) (list of envs; SimLab may be listed there if published)
 
 Once your Space is live, use **`https://huggingface.co/spaces/YOUR_USERNAME/simlab-env`** as the Hugging Face Spaces link.
+
+---
+
+## Troubleshooting
+
+### "Initialization step 'init' failed" / "Could not resolve host: huggingface.co"
+
+This error comes from **Hugging Face’s own runtime**, not from this repo’s Dockerfile. Their init step runs a `curl` to `huggingface.co` inside the container; when DNS fails, the Space gets stuck at "Starting".
+
+**What to try:**
+
+1. **Retry**  
+   Restart the Space or trigger a rebuild (e.g. push an empty commit). The failure is often transient.
+
+2. **Change hardware**  
+   In the Space **Settings → Space hardware**, try a different option (e.g. CPU vs a GPU). Some backends have different network/DNS behavior.
+
+3. **Wait and retry later**  
+   If Hugging Face is having DNS or network issues, check [Hugging Face Status](https://status.huggingface.co) and try again later.
+
+4. **Confirm Space config**  
+   Ensure the Space README YAML includes `sdk: docker` and `app_port: 7860` so the runner uses the correct port.
+
+If it still fails after retries, it’s likely a platform limitation; consider opening a topic on [Hugging Face Spaces forums](https://discuss.huggingface.co/c/spaces/10) with your Space link and the full error log.
