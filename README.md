@@ -1,3 +1,13 @@
+---
+title: SimLab — Lab Automation RL Environment
+emoji: 🧪
+colorFrom: blue
+colorTo: green
+sdk: docker
+sdk_version: "4.0.0"
+pinned: false
+---
+
 # SimLab — Lab Automation RL Environment
 
 A self-contained Gymnasium-style reinforcement learning environment that
