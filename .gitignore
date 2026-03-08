@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.env
+.venv/
+venv/
+
+# Node / Next
+node_modules/
+.next/
+.v0ap/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+*.log
+
+# v0 runtime (if present)
+__v0_runtime_loader.js
+__v0_devtools.tsx
+__v0_jsx-dev-runtime.ts
